@@ -1,0 +1,23 @@
+
+body{
+background:#050505;
+color:#00ff88;
+font-family:monospace;
+padding:40px;
+}
+
+.contract{
+background:#111;
+border:1px solid #00ff88;
+padding:15px;
+margin:10px;
+width:250px;
+}
+
+.login{
+background:#111;
+border:1px solid #00ff88;
+padding:30px;
+width:250px;
+margin:auto;
+}

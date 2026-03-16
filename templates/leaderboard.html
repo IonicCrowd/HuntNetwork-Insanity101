@@ -1,0 +1,19 @@
+
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Top Hunters</h1>
+
+<ul>
+{% for k,v in board.items() %}
+<li>{{k}} - ${{v}}</li>
+{% endfor %}
+</ul>
+
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

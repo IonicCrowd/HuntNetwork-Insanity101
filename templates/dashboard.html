@@ -1,0 +1,67 @@
+
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+<script>
+const socket = io();
+
+socket.on("new_contract", (c) => {
+
+    const list = document.getElementById("contracts");
+
+    const card = document.createElement("div");
+    card.className="contract";
+
+    card.innerHTML = `<b><a href="/target/${c.target}">${c.target}</a></b>
+    <div>Bounty: $${c.bounty}</div>`;
+
+    list.appendChild(card);
+
+    if(Notification.permission==="granted"){
+        new Notification("New Contract Posted",{body:c.target+" - $"+c.bounty})
+    }
+
+});
+
+socket.on("contract_claimed", (c)=>{
+    location.reload();
+});
+
+function enableNotifications(){
+Notification.requestPermission();
+}
+</script>
+</head>
+
+<body>
+
+<h1>Contract Network</h1>
+
+<button onclick="enableNotifications()">Enable Notifications</button>
+
+<div id="contracts">
+
+{% for c in contracts %}
+<div class="contract">
+<b><a href="/target/{{c.target}}">{{c.target}}</a></b>
+<div>Bounty: ${{c.bounty}}</div>
+<a href="/claim/{{loop.index0}}">Claim</a>
+</div>
+{% endfor %}
+
+</div>
+
+<h3>Add Contract</h3>
+<form method="post" action="/add">
+<input name="target" placeholder="Target">
+<input name="bounty" placeholder="Bounty">
+<button>Add</button>
+</form>
+
+<br>
+<a href="/leaderboard">Leaderboard</a> |
+<a href="/logout">Logout</a>
+
+</body>
+</html>
